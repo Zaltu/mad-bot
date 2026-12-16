@@ -1,4 +1,4 @@
 discord.py
 wikipedia==1.4.0
-youtube_dl
+yt_dlp
 dnspython

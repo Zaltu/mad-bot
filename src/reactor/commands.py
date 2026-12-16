@@ -18,80 +18,6 @@ SHIELDGEN = "<:shieldgen:409135849570304000>"
 PANDINATOR = "<:pandinator:446134393623281665>"
 
 
-AIGIS_SONG = """
-SOMEBODY ONCE TOLD ME
-THAT WAIFUS WERE BAD FOR ME
-I AIN'T THE SHARPEST TOOL IN THE SHED
-
-SHE WAS LOOKING KIND OF DUMB
-FYI, IT WAS MY MOM
-I COULD TELL THAT SHE WANTED TO BE DEAD
-
-WELL
-
-THE LOVE STARTS COMING AND IT DON'T STOP COMING
-GET A BODY PILLOW AND YOU HIT THE BED POMF-ING
-DIDN'T MAKE SENSE NOT TO LOVE 2D
-3D JUST DOESN'T DO IT FOR ME
-
-THERE'S SO MUCH ART
-FOR ME TO SEE
-SO WHAT'S WRONG WITH ME SPENDING MY MONEY
-
-NO ONE WANTS TO BE FRIENDS WITH ME
-WE LIVE IN A SOCIETY
-
-HEY NOW
-I'M KIRITO
-SAO WAS
-A GREAT SHOW
-
-HEY NOW
-I'M A WEEABOO
-I LOVE ANIME
-HENTAI TOO
-
-AND ALL MY WAIFUS LOVE ME
-NOT A SINGLE ONE IS
-OVER THIRTEEN
-
-AND ALL MY WAIFUS LOVE MEEEEEEE
-I SWEAR, 3D IS A MEME
-
-
-IT'S A LEWD PLACE
-AND THEY SAY IT GETS LEWDER
-YEAH VANILLA'S COOL
-BUT HAVE YOU TRIED FUTA?
-
-RAVIOLI
-RAVIOLI
-DON'T EVEN THINK ABOUT TOUCHING THAT LOLI
-
-OH MY GOD
-WHAT HAVE YOU DONE
-THE FBI'S COMING SO YOU MIGHT AS WELL RUN
-
-MY WORLD'S ON FIRE
-HOW ABOUT YOURS?
-BURNING DOWN AROUND ME AS I'M TACKLED TO THE FLOOR
-
-HEY NOW
-I WAS GIVEN
-TWENTY-FIVE YEARS
-TO LIFE
-
-HEY NOW
-I PROCLAIMED I
-WAS A PEDO
-OUT OF SPITE
-
-AND ALL THE INMATES LOVE ME
-DURING SHOWER TIME ESPECIALLY
-
-AND ALL THE INMATES LOVE MEEEEEEE
-PLEASE GET ME OUT SOON MOMMY ( ;_;)
-"""
 OW_SONG = """
 SOMEBODY ONCE TOLD ME
 THE PAYLOAD WASN'T MOVING
@@ -294,7 +220,8 @@ COMMANDMENTS = [
     "Love Skal, always our pride.",
     "You just lost the game.",
     "BTW we are not friends.",
-    "My potions are too strong for you traveller."
+    "My potions are too strong for you traveller.",
+    "The content situation is *crazy*."
 ]
 COMMANDMENTWRAPPER = "\"{commandment}\"\n    So sayeth the scriptures."
 
@@ -403,11 +330,6 @@ COMMAND_KEYWORDS = {
     "headshot": lambda body: body.text(HEADSHOT),
     "benedict cumberbatch": lambda body: body.text("Beneficial Cucumber"),
     "monster hunter": lambda body: body.text("{author} Shit game"),
-    "monhun": lambda body: body.text("{author} Shit game"),
-    "monhunw": lambda body: body.text("{author} Shit game"),
-    "hunmon": lambda body: body.text("{author} Still a bad game you ban-evading shitlord"),
-    "mon hun": lambda body: body.text("{author} Still a bad game you ban-evading shitlord"),
-    "mons hun": lambda body: body.text("{author} Still a bad game you ban-evading shitlord"),
     "i did a thing": lambda body: body.text("Thank you Kanye, very cool"),
     "we live in a society": lambda body: body.text("Gamers rise up"),
     "gamers rise up": lambda body: body.text("We live in a society"),
@@ -464,27 +386,16 @@ COMMAND_KEYWORDS = {
     "captcha": lambda body: body.text("I am *not* a robot! >.<"),
     "recaptcha": lambda body: body.text("I am *not* a robot! >.<"),
     "pomf": lambda body: body.text("What're we going to do on the bed? OwO"),
-    "angery": lambda body: body.text(PAUL),
     "dead server": lambda body: body.text("I'm always here though..."),
     "potion seller": lambda body: body.text("My potions are TOO STRONG FOR YOU TRAVELLER! YOU SHOULD FIND A SELLER\nTHAT SELLS\nWeAkEr\nPoTiOnS!"),
     "cant handle strongest potions": lambda body: body.text("Potion seller, enough of these games..."),
     "haha": lambda body: body.text(">haha"),
     "what happened was": lambda body: body.text("Haha, great story {author}. Anyway, how is your sex life?"),
     "hello there": lambda body: body.text("GENERAL KENOBI!\nOnly you would be so bold."),
-    AIGIS+" meaning life": lambda body: body.text("42 of course"),
-    AIGIS+" love": lambda body: body.text("I only love "+ZALTU),
-    AIGIS+" you know what time it is": lambda body: body.text("{author} time to get a new watch"),
-    AIGIS+" sing song": lambda body: body.text(AIGIS_SONG),
-    AIGIS+" sing overwatch": lambda body: body.text(OW_SONG),
-    AIGIS+" anime": lambda body: body.text(random.sample(ANIME, 1)[0]),
-    AIGIS+" whats plus": lambda body: body.text("Twenty-one?"),
-    AIGIS+" whats minus": lambda body: body.text("Twenty-one?"),
-    AIGIS+" whats times": lambda body: body.text("Twenty-one?"),
-    AIGIS+" whats over": lambda body: body.text("Twenty-one?"),
-    AIGIS+" whats divided by": lambda body: body.text("Twenty-one?"),
-    AIGIS+" bitch": lambda body: body.text("no u"),
-    AIGIS+" you suck": lambda body: body.text("{author} Jealous? I'm sure there's plenty of dick left for you."),
-    #new_user : POST THE GIIIIIIIIIIIIF (after 10 seconds)
+    ".sing": lambda body: body.text(OW_SONG),
+    "best anime": lambda body: body.text("The best anime is " + random.sample(ANIME, 1)[0]),
     "rlpls": lambda body: body.reload_plugin(),
     "dcpls": lambda body: body.sigkill(),
+    # Aigis AI chat response trigger
+    AIGIS: lambda body: body.chat()
 }

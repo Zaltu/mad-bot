@@ -2,6 +2,7 @@
 Functions for all possible actions
 """
 #pylint: disable=import-error
+from pathlib import Path
 import subprocess
 import asyncio
 import random
@@ -12,14 +13,14 @@ import re
 
 import requests
 import wikipedia
-import youtube_dl
+import yt_dlp
 import dns.resolver
 
 import aigis
 
 from src.consts import AIGISID, ADMINID, DBPATH
 from src.reactor.commands import LUIGIHANDS, LOWOGI, COMMAND_KEYWORDS
-from src.reactor import minesweeper, speech
+from src.reactor import minesweeper
 
 QUOTES_FILE = os.path.join(DBPATH, "quotes.json")
 MADCRAFT_FILE = os.path.join(DBPATH, "ip.config")
@@ -72,6 +73,8 @@ class Reactor():
                     len(set(key.split(" "))) < len(set(command.split(" "))) if command else 0):
                 most = intNum
                 command = key
+
+        aigis.AIGISBOT.append_user_message(f"User: {full_delta.author.global_name}\nChannel: {full_delta.channel.name}\nMessage: {full_delta.content}")
 
         if command:
             async with full_delta.channel.typing():
@@ -313,10 +316,10 @@ class Reactor():
             }],
             'logger': self.parent.logger
         }
-        with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             try:
                 ydl.download([self.delta['text']])
-            except youtube_dl.utils.DownloadError as e:
+            except yt_dlp.utils.DownloadError as e:
                 self.parent.logger.error(str(e))
                 self.post("Unexpected error occured, sorry...")
                 return
@@ -342,48 +345,59 @@ class Reactor():
                 self.post(created)
         except (TypeError, KeyError):
             self.post("Unrecognized argument in\n%s" % kwargs)
-    
+
+    def chat(self):
+        """
+        Trigger response from AIgis.
+        All relevent history should already be loaded
+        """
+        print(aigis.AIGISBOT.history())
+        answer = aigis.AIGISBOT.chat()
+        print(answer)
+        self.post(answer)
+
     def aichat(self):
         """
         Auto-generate ML text using genesis AIText/chat ver. (wrapper).
         """
-        try:
-            created = aigis.generate.chat(self.delta["text"])
-            self.post(created)
-        except Exception:  #pylint: disable=broad-except
-            self.post("Unknown error occured, and process halted to preserve RAM.")
+        self.post("Old text chat has been deprecated.")
+        # try:
+        #     created = aigis.generate.chat(self.delta["text"])
+        #     self.post(created)
+        # except Exception:  #pylint: disable=broad-except
+        #     self.post("Unknown error occured, and process halted to preserve RAM.")
     
     def aiprompt(self):
         """
         Auto-generate ML text using genesis AIText/prompt ver. (wrapper).
         """
-        try:
-            created = aigis.generate.prompt(self.delta["text"])
-            self.post(created)
-        except Exception:  #pylint: disable=broad-except
-            self.post("Unknown error occured, and process halted to preserve RAM.")
-    
+        self.post("Old text chat has been deprecated.")
+        # try:
+        #     created = aigis.generate.prompt(self.delta["text"])
+        #     self.post(created)
+        # except Exception:  #pylint: disable=broad-except
+        #     self.post("Unknown error occured, and process halted to preserve RAM.")
+
     def sdimage(self):
         """
         Generate stable-diffusion image through genesis a1111 wrapper.
         """
-        print("Generating with params:")
-        print(self.delta["text"])
-        imgpaths = aigis.generate.image(command=self.delta["text"].replace("”", "\"").replace("“", "\""), saveto=os.path.join(DBPATH, "sdout"))
-        if isinstance(imgpaths, str):
-            self.post(imgpaths)
-            return
-        print(imgpaths)
-        for img in imgpaths:
-            self._clean_async_file_upload(img) # This will remove the img from disk too
+        self.post("Image generation is currently offline.")
+        # print("Generating with params:")
+        # print(self.delta["text"])
+        # imgpaths = aigis.generate.image(command=self.delta["text"].replace("”", "\"").replace("“", "\""), saveto=os.path.join(DBPATH, "sdout"))
+        # if isinstance(imgpaths, str):
+        #     self.post(imgpaths)
+        #     return
+        # print(imgpaths)
+        # for img in imgpaths:
+        #     self._clean_async_file_upload(img) # This will remove the img from disk too
 
     def say(self):
         """
         Generate TTS of requested text using Aigis voice sample.
         """
-        print("Talking MAD shit.")
-        print(self.delta["text"])
-        audio_file = speech.generate_audio(self.delta["text"], os.path.join(DBPATH, "speekout"))
+        audio_file = aigis.speak(self.delta["text"], voice="aigis", path=Path(DBPATH) / "speekout")
         self._clean_async_file_upload(audio_file)
 
     def furi(self):
